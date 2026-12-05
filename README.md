@@ -4,11 +4,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/light.svg">
-    <img src="assets/light.svg" alt="FrogRim - Build wide. Verify deep." width="760">
+    <img src="assets/light.svg" alt="FrogRim - Build agents. Close with evidence." width="760">
   </picture>
 </p>
 
-AI를 많이 쓰는 사람이 아니라, AI가 낸 결과를 시스템으로 구현하고 실패 지점을 검증 가능한 증거로 닫는 개발자입니다.
+평가·품질에 강한 AI 에이전트 엔지니어입니다. 에이전트를 만들고, 그 결과가 맞는지·어디까지 믿을 수 있는지를 루브릭·테스트·증거로 닫습니다.
 
 ## AI Workflow Telemetry
 
@@ -25,9 +25,9 @@ Local AI coding logs are summarized with `ccusage` and committed as SVG cards. I
 </p>
 
 ```txt
-role      = AI-native systems builder
-base      = cross-domain generalist with system-level proof
-method    = frame problem -> build system -> verify failure modes -> document limits
+role      = AI agent engineer, strong in evaluation and quality
+base      = 동아대학교 AI학과 (2026.08 졸업) · Outlier AI Evaluator (2026.06~)
+method    = build the agent -> set criteria -> verify failure and completion -> document limits
 portfolio = https://frogrim.github.io/
 ```
 
@@ -35,41 +35,40 @@ portfolio = https://frogrim.github.io/
 
 | Lens | Read first | What I prove |
 | --- | --- | --- |
-| AI / Agent Engineer | HaltTrace -> LinguaCall -> LLM-First Robot Control | agent/tool boundary 이해, contract test, AI 런타임 제품화 |
-| Robotics / Defense / Systems | LLM-First Robot Control -> ForgeXR -> GPU 3D Algorithm -> UE5 ITD Parser | 제어 contract, 데이터 품질, 성능 측정, geometry/engine risk |
-| Product AI Engineer | LinguaCall -> HaltTrace -> ForgeXR | 실시간 UX, 비동기 worker, 운영 가능한 launch stack |
+| AI Agent Evaluation / QA | HaltTrace + Signature Harness -> LLM-First Robot Control (졸업논문) | 완료 판정, benchmark / regression, baseline 비교, 실패 유형 분류, 루브릭 평가(Outlier) |
+| AI Agent Engineer | HaltTrace + Signature Harness -> LinguaCall | agent hook·CLI·harness 구현, Realtime 런타임, API/worker 분리 |
+| FDE / AX | LinguaCall -> Robot Data Forge | 제품 흐름 구현·배포, 데이터 계층과 주장 범위 문서화 |
 
 ## Featured Proof Matrix
 
 | Repository | Problem I framed | Decision I made | Verification |
 | --- | --- | --- | --- |
-| [HaltTrace](https://github.com/FrogRim/halttrace) | agent 세션이 멈춘 뒤 원인 후보와 다음 체크가 손으로 흩어지는 문제 | observer-only 원칙은 유지하고 `latest/explain/handoff/doctor`로 로컬 dump 분석, 상태 점검, handoff prompt 생성을 자동화 | npm test 31/31, dump workflow + skill sync tests, no retry/network/provider dependency |
-| [LinguaCall](https://github.com/FrogRim/LinguaCall) | 실시간 AI 회화 MVP가 데모를 넘어 실제 브라우저 음성 왕복과 운영 배포까지 닫혀야 하는 문제 | OpenAI Realtime GA 방식으로 전환하고 `/v1/realtime/client_secrets`와 `/v1/realtime/calls` SDP flow를 분리, VPS portfolio build에서는 AppInToss를 기본 제외 | browser microphone round-trip confirmed, Realtime GA client secret/SDP flow, VITE_BUILD_APPINTOSS=false default, VPS portfolio demo deployed |
-| [LLM-First Robot Control](https://github.com/FrogRim/LLM-First-Robot-Control) | 자연어 의도를 로봇 제어 파라미터로 바꾸는 간극 | LLM 출력을 설명문이 아니라 JSON control contract로 제한 | task success 55.6%, JSON compliance 100% |
-| [Robot Data Forge](https://github.com/FrogRim/ForgeXR) | raw robot-action trajectory만으로 학습 가능성과 구매 신뢰성을 판단하기 어려운 문제 | HMD-first 데모가 아니라 data trust layer로 재정의하고 MVP-1 dataset artifact, MVP-1+ cross-embodiment adapter, UR file-backed lineage를 분리 | data trust proof 4 accepted/4 rejected, MVP-1+ 4 adapters, HDF5/trainer smoke, UR SHA-256 lineage, MVP-2 harness_ready=true/proof_eligible=false |
-| [GPU 3D Algorithm](https://github.com/FrogRim/GPU_3DAlgorithm) | brute force collision detection 비용 증가 | AABB/BVH/BVTT 직접 구현과 동일 scene benchmark 비교 | 12,182 triangles, 847ms -> 126ms, accuracy 100% |
-| [UE5 ITD Parser Plugin](https://github.com/FrogRim/UE5-ITD-Parser) | 외부 3D format과 engine mesh contract 불일치 | 완성 importer보다 UFactory extension point와 geometry risk 분석에 집중 | UFactory skeleton, Non-Manifold mitigation notes |
+| [HaltTrace](https://github.com/FrogRim/halttrace) (2026.05) | 코딩 에이전트가 멈춘 뒤 실패 맥락이 흩어지는 문제 | 제어 흐름을 바꾸지 않는 observer-only 덤프, explain / handoff / doctor 진단 | npm test 31/31, no retry/network/provider dependency |
+| [Signature Harness](https://github.com/FrogRim/signature-harness) (2026.05) | 에이전트의 '완료' 선언을 증거 없이 믿게 되는 문제 | 완료 판정을 자기 선언과 분리, evidence·Oracle 검증과 benchmark / regression 게이트, fail-closed | benchmark 23 / regression 5 (과제 수, 기본 3 trials) |
+| [LLM-First Robot Control](https://github.com/FrogRim/LLM-First-Robot-Control) (졸업논문, 2025.09–2026.02) | 자유 텍스트 출력은 맞는지 기계적으로 확인하기 어려운 문제 | 출력을 JSON control contract로 제한, 규칙 기반·RL baseline과 비교, 실패를 과도한 보수성·재질 중의성으로 분류 | task success 5/9 vs RL 4/9, rule 3/9 (quick test, sim disabled), valid JSON 30/30 (base and fine-tuned) |
+| [Robot Data Forge](https://github.com/FrogRim/RobotDataForge) (2026.05) | 원시 로봇 궤적만으로 학습에 쓸 수 있는지 판단할 수 없는 문제 | 과제 단위 검증, trust record·Proof Package, Isaac held-out 큐레이션 전후 비교 | held-out 50 rollouts: 5/50 -> 40/50, uplift 0.70, 범위 밖 명시: real robot, HMD/OpenXR, 배포 가능한 policy |
+| [LinguaCall](https://github.com/FrogRim/LinguaCall) (2026.03–04) | 브라우저 음성 입력부터 배포까지 한 제품 흐름으로 닫는 문제 | OpenAI Realtime·WebRTC, API/worker 분리, Docker·VPS 배포, latency와 비용을 scope 기준으로 조정 | 브라우저 음성 왕복, Realtime client secret/SDP 흐름, Docker Compose 배포 |
+| Cairn (개인 프로젝트, 2026.07~) | 비개발자가 한 AI의 피드백을 다음 AI에 매번 다시 설명해야 하는 문제 | 피드백을 다음 실행에 넘기고, 다음 결과에 반영됐는지 확인 | 예비창업 단계(사업자등록 전), OverEdge 1기 기간에 시작. 공개 저장소·성과 수치 없음 |
 
 ## What I Optimize For
 
 | Principle | What it means in my projects |
 | --- | --- |
-| AI is directed, not obeyed | AI에게 후보를 만들게 하되 latency, scope, security, testability 기준으로 직접 reject/accept합니다. |
-| Systems depth stays visible | AI/agent 직무가 아니어도 제어 contract, geometry risk, benchmark 조건, data artifact를 먼저 설명할 수 있게 씁니다. |
-| Evidence over claims | "검증했다"는 말 대신 실행 명령, 수치, 실패 조건, known limit을 남깁니다. |
-| Same work, different lens | 한 프로젝트를 agent reliability, product AI, robotics/system engineering 관점에서 다르게 읽히게 정리합니다. |
+| Build, then judge against criteria | 에이전트를 만들되, 결과는 미리 정한 루브릭·테스트·evidence로 직접 판정합니다. |
+| Separate failure capture from verdict | 실패를 남기는 도구와 완료를 판정하는 도구를 분리합니다. |
+| Evidence over claims | "검증했다"는 말 대신 실행 명령, 수치와 표본 크기, 실패 유형, known limit을 남깁니다. |
+| Say what is out of scope | 주장할 수 없는 범위(real robot, 배포 policy, host-level E2E 등)를 README에 적습니다. |
 
 ## Stack By Problem Class
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-0b1017?style=flat-square&logo=typescript&logoColor=00E5FF)
-![React](https://img.shields.io/badge/React-0b1017?style=flat-square&logo=react&logoColor=00E5FF)
 ![Python](https://img.shields.io/badge/Python-0b1017?style=flat-square&logo=python&logoColor=00FF88)
-![FastAPI](https://img.shields.io/badge/FastAPI-0b1017?style=flat-square&logo=fastapi&logoColor=00FF88)
-![C++](https://img.shields.io/badge/C++-0b1017?style=flat-square&logo=cplusplus&logoColor=00E5FF)
-![OpenAI](https://img.shields.io/badge/OpenAI_Realtime-0b1017?style=flat-square&logo=openai&logoColor=00FF88)
 ![Node.js](https://img.shields.io/badge/Node.js-0b1017?style=flat-square&logo=nodedotjs&logoColor=00FF88)
-![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-0b1017?style=flat-square&logo=unrealengine&logoColor=FFFFFF)
-![OpenGL](https://img.shields.io/badge/OpenGL-0b1017?style=flat-square&logo=opengl&logoColor=FF4D8D)
+![React](https://img.shields.io/badge/React-0b1017?style=flat-square&logo=react&logoColor=00E5FF)
+![FastAPI](https://img.shields.io/badge/FastAPI-0b1017?style=flat-square&logo=fastapi&logoColor=00FF88)
+![OpenAI](https://img.shields.io/badge/OpenAI_Realtime-0b1017?style=flat-square&logo=openai&logoColor=00FF88)
+![Docker](https://img.shields.io/badge/Docker-0b1017?style=flat-square&logo=docker&logoColor=00E5FF)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0b1017?style=flat-square&logo=postgresql&logoColor=00E5FF)
 
 ## Contact
 
