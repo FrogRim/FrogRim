@@ -46,7 +46,7 @@ portfolio = https://frogrim.github.io/
 | [HaltTrace](https://github.com/FrogRim/halttrace) (2026.05) | 코딩 에이전트가 멈춘 뒤 실패 맥락이 흩어지는 문제 | 제어 흐름을 바꾸지 않는 observer-only 덤프, explain / handoff / doctor 진단 | npm test 31/31, no retry/network/provider dependency |
 | [Signature Harness](https://github.com/FrogRim/signature-harness) (2026.05) | 에이전트의 '완료' 선언을 증거 없이 믿게 되는 문제 | 완료 판정을 자기 선언과 분리, evidence·Oracle 검증과 benchmark / regression 게이트, fail-closed | benchmark 23 / regression 5 (과제 수, 기본 3 trials) |
 | [LLM-First Robot Control](https://github.com/FrogRim/LLM-First-Robot-Control) (졸업논문, 2025.09–2026.02) | 자유 텍스트 출력은 맞는지 기계적으로 확인하기 어려운 문제 | 출력을 JSON control contract로 제한, 규칙 기반·RL baseline과 비교, 실패를 과도한 보수성·재질 중의성으로 분류 | 작업 성공률 55.6% (27개 시나리오; RL 44.4%, 규칙 33.3%), JSON 파싱률 87.2%→100%, 필수 필드 31.5%→100% |
-| [Robot Data Forge](https://github.com/FrogRim/RobotDataForge) (2026.05) | 원시 로봇 궤적만으로 학습에 쓸 수 있는지 판단할 수 없는 문제 | 과제 단위 검증, trust record·Proof Package, Isaac held-out 큐레이션 전후 비교 | 범위 밖 명시: real robot, HMD/OpenXR, 배포 가능한 policy |
+| [Robot Data Forge](https://github.com/FrogRim/RobotDataForge) (2026.05) | 원시 로봇 궤적만으로 학습에 쓸 수 있는지 판단할 수 없는 문제 | 과제 단위 검증, trust record·Proof Package, Isaac held-out 큐레이션 전후 비교 | held-out 50 rollouts: 5/50 -> 40/50, uplift 0.70, 범위 밖 명시: real robot, HMD/OpenXR, 배포 가능한 policy |
 | [LinguaCall](https://github.com/FrogRim/LinguaCall) (2026.03–04) | 브라우저 음성 입력부터 배포까지 한 제품 흐름으로 닫는 문제 | OpenAI Realtime·WebRTC, API/worker 분리, Docker·VPS 배포, latency와 비용을 scope 기준으로 조정 | 브라우저 음성 왕복, Realtime client secret/SDP 흐름, Docker Compose 배포 |
 | Cairn (개인 프로젝트, 2026.07~) | 비개발자가 한 AI의 피드백을 다음 AI에 매번 다시 설명해야 하는 문제 | 피드백을 다음 실행에 넘기고, 다음 결과에 반영됐는지 확인 | 예비창업 단계(사업자등록 전), OverEdge 1기 기간에 시작. 공개 저장소·성과 수치 없음 |
 
