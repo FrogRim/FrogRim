@@ -1,6 +1,6 @@
 <svg width="1200" height="320" viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">FrogRim profile banner</title>
-  <desc id="desc">A light system dashboard banner for FrogRim showing an AI agent verification pipeline.</desc>
+  <desc id="desc">A light system dashboard banner for FrogRim: build agents, close with evidence.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
@@ -28,15 +28,15 @@
   <g transform="translate(70 62)">
     <text x="0" y="0" fill="#009966" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">SYSTEM.IDENTITY</text>
     <text x="0" y="54" fill="#172033" font-family="Consolas, Menlo, monospace" font-size="54" font-weight="800">FrogRim</text>
-    <text x="0" y="92" fill="#52657a" font-family="Consolas, Menlo, monospace" font-size="21">Build wide. Verify deep.</text>
+    <text x="0" y="92" fill="#52657a" font-family="Consolas, Menlo, monospace" font-size="21">Build agents. Close with evidence.</text>
 
     <g transform="translate(0 132)" font-family="Consolas, Menlo, monospace" font-size="15">
       <text x="0" y="0" fill="#2f6df6">&gt; base</text>
-      <text x="78" y="0" fill="#26364a">cross-domain systems</text>
+      <text x="78" y="0" fill="#26364a">AI agent engineer</text>
       <text x="0" y="32" fill="#2f6df6">&gt; focus</text>
-      <text x="88" y="32" fill="#26364a">agent proof · robotics evidence · product AI</text>
+      <text x="88" y="32" fill="#26364a">evaluation &amp; quality · agent verification</text>
       <text x="0" y="64" fill="#2f6df6">&gt; method</text>
-      <text x="98" y="64" fill="#26364a">observe -&gt; capture -&gt; verify -&gt; document limits</text>
+      <text x="98" y="64" fill="#26364a">build -&gt; set criteria -&gt; verify -&gt; document limits</text>
     </g>
   </g>
 
